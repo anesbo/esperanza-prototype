@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Esperanza Club — Student Tech &amp; Innovation Community</title>
+  <meta name="description" content="Esperanza Club is a student-led technology, design, and innovation community hosting hackathons, workshops, and collaborative projects." />
+  <link rel="icon" type="image/png" href="./logo-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Sticky Transparent-Logo Navbar -->
+  <header class="site-header" id="siteHeader">
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    <div class="container nav-inner">
+      <a href="#hero" class="brand" aria-label="Esperanza Club Home">
+        <img src="./logo-mark.png" alt="Esperanza Club logo" class="brand-mark" width="52" height="26" />
+        <span class="brand-text">ESPERANZA <span>CLUB</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#departments">Departments</a>
+        <a href="#events">Events</a>
+        <a href="#projects">Projects</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-ghost suggest-btn" data-open-suggest aria-label="Suggest design changes">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+          </svg>
+          <span>Suggest design</span>
+          <span class="suggest-count" id="suggestCount" aria-hidden="true">0</span>
+        </button>
+
+        <button type="button" class="btn btn-primary nav-cta" data-open-join>
+          Join club
+        </button>
+
+        <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Right-Edge Full-Height Section Progress Rail -->
+  <nav class="section-rail" aria-label="Section progress">
+    <a href="#hero" class="rail-dot is-active" data-section="hero" aria-label="Hero"><span>Hero</span></a>
+    <a href="#about" class="rail-dot" data-section="about" aria-label="About"><span>About</span></a>
+    <a href="#departments" class="rail-dot" data-section="departments" aria-label="Departments"><span>Departments</span></a>
+    <a href="#events" class="rail-dot" data-section="events" aria-label="Events"><span>Events</span></a>
+    <a href="#projects" class="rail-dot" data-section="projects" aria-label="Projects"><span>Projects</span></a>
+    <a href="#partners" class="rail-dot" data-section="partners" aria-label="Partners"><span>Partners</span></a>
+    <a href="#faq" class="rail-dot" data-section="faq" aria-label="FAQ"><span>FAQ</span></a>
+    <a href="#contact" class="rail-dot" data-section="contact" aria-label="Contact"><span>Contact</span></a>
+  </nav>
+
+  <!-- Roaming 2D Companion Mascot: "espe" (Full-body GSAP animation + 6 facial expressions + roams everywhere) -->
+  <div class="espe-stage" id="espeStage" data-side="right" aria-label="Espe, Esperanza Club mascot">
+    <button type="button" class="espe-actor" id="espeActor" aria-label="Interact with Espe">
+      <span class="espe-nameplate" id="espeName">espe</span>
+      <span class="espe-bubble" id="espeBubble" role="status" aria-live="polite">Hey! I&rsquo;m espe — scroll with me.</span>
+
+      <!-- Articulated 2D Vector Character with 6 Expressions & Jointed Limbs -->
+      <svg class="espe-svg" viewBox="0 0 200 230" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Soft Ground Shadow -->
+        <ellipse id="espeShadow" cx="100" cy="216" rx="36" ry="7" fill="#000000" fill-opacity="0.52" />
+
+        <!-- Whole Character Group (for full-body bounce, squash-stretch & flight banking) -->
+        <g id="espeBodyGroup">
+          <!-- Hover Boosters (glow brighter when flying between sections) -->
+          <g id="espeBoosters" opacity="0.55">
+            <ellipse cx="80" cy="198" rx="7" ry="11" fill="#D06878" fill-opacity="0.5" />
+            <ellipse cx="120" cy="198" rx="7" ry="11" fill="#D06878" fill-opacity="0.5" />
+          </g>
+
+          <!-- Circuit Antenna (springs with follow-through) -->
+          <g id="espeAntenna">
+            <path d="M100 48 L100 24 L118 15" stroke="#D06878" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+            <circle id="espeAntennaDot" cx="121" cy="14" r="7" fill="#D06878" />
+            <circle cx="121" cy="14" r="2.8" fill="#F5EEE8" />
+          </g>
+
+          <!-- Left Arm (articulated shoulder + hand, swings & cheers) -->
+          <g id="espeLeftArm">
+            <path d="M62 128 C44 134, 34 150, 38 168" stroke="#D06878" stroke-width="12" stroke-linecap="round" />
+            <circle cx="39" cy="171" r="8" fill="#F5EEE8" />
+          </g>
+
+          <!-- Right Arm (articulated waving arm + wrist hand — waves non-stop in Hero!) -->
+          <g id="espeWaveArm">
+            <path d="M138 124 C156 114, 168 96, 166 74" stroke="#D06878" stroke-width="12" stroke-linecap="round" />
+            <g id="espeWaveHand">
+              <circle cx="166" cy="70" r="10.5" fill="#F5EEE8" />
+              <path d="M160 61 L157 52 M166 59 L166 50 M172 61 L175 53" stroke="#F5EEE8" stroke-width="3.4" stroke-linecap="round" />
+            </g>
+          </g>
+
+          <!-- Articulated Hover Feet (kick & alternate smoothly) -->
+          <g id="espeFootL">
+            <rect x="70" y="176" width="19" height="18" rx="9" fill="#2A0B12" stroke="#D06878" stroke-width="2.2" />
+          </g>
+          <g id="espeFootR">
+            <rect x="111" y="176" width="19" height="18" rx="9" fill="#2A0B12" stroke="#D06878" stroke-width="2.2" />
+          </g>
+
+          <!-- Torso (Burgundy tech hoodie / chassis) -->
+          <g id="espeTorso">
+            <rect x="60" y="114" width="80" height="68" rx="28" fill="#2A0B12" stroke="#D06878" stroke-width="2.6" />
+            <!-- Cream Hoodie Collar -->
+            <path d="M78 117 L100 131 L122 117" stroke="#F5EEE8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.78" />
+            <!-- Chest Circuit Badge -->
+            <rect x="84" y="140" width="32" height="16" rx="8" fill="#100306" stroke="#D06878" stroke-width="1.6" />
+            <circle cx="93" cy="148" r="3" fill="#D06878" />
+            <line x1="99" y1="148" x2="109" y2="148" stroke="#F5EEE8" stroke-width="2.4" stroke-linecap="round" />
+          </g>
+
+          <!-- Head Group (tilts, nods, looks around) -->
+          <g id="espeHead">
+            <!-- Outer Helmet / Head -->
+            <rect x="50" y="46" width="100" height="76" rx="34" fill="#3B101A" stroke="#F5EEE8" stroke-width="2.6" />
+            <!-- Ear Pods -->
+            <rect x="41" y="72" width="10" height="24" rx="5" fill="#D06878" />
+            <rect x="149" y="72" width="10" height="24" rx="5" fill="#D06878" />
+            <!-- Dark Visor Screen -->
+            <rect x="61" y="58" width="78" height="52" rx="22" fill="#0C0205" stroke="#D06878" stroke-width="1.6" stroke-opacity="0.75" />
+
+            <!-- EXPRESSION 1: HAPPY (Default + Hero, tracks mouse cursor!) -->
+            <g class="espe-expr is-active" id="expr-happy">
+              <g id="espeEyes">
+                <ellipse cx="83" cy="80" rx="6.5" ry="8.5" fill="#F5EEE8" />
+                <ellipse cx="117" cy="80" rx="6.5" ry="8.5" fill="#F5EEE8" />
+                <g id="espePupils">
+                  <circle cx="85" cy="78" r="2.8" fill="#2A0B12" />
+                  <circle cx="86.5" cy="76.5" r="1.2" fill="#D06878" />
+                  <circle cx="119" cy="78" r="2.8" fill="#2A0B12" />
+                  <circle cx="120.5" cy="76.5" r="1.2" fill="#D06878" />
+                </g>
+              </g>
+              <ellipse cx="72" cy="92" rx="5.5" ry="2.6" fill="#D06878" fill-opacity="0.55" />
+              <ellipse cx="128" cy="92" rx="5.5" ry="2.6" fill="#D06878" fill-opacity="0.55" />
+              <path d="M90 93 Q100 102 110 93" stroke="#F5EEE8" stroke-width="3" stroke-linecap="round" fill="none" />
+            </g>
+
+            <!-- EXPRESSION 2: CURIOUS (About / FAQ — raised brow + thoughtful mouth) -->
+            <g class="espe-expr" id="expr-curious">
+              <path d="M74 68 Q83 63 91 68" stroke="#D06878" stroke-width="2.4" stroke-linecap="round" />
+              <path d="M109 70 L124 70" stroke="#D06878" stroke-width="2.4" stroke-linecap="round" />
+              <ellipse cx="83" cy="81" rx="6.5" ry="8" fill="#F5EEE8" />
+              <circle cx="85" cy="79" r="2.6" fill="#2A0B12" />
+              <ellipse cx="117" cy="82" rx="5.5" ry="5.5" fill="#F5EEE8" />
+              <circle cx="118" cy="81" r="2.2" fill="#2A0B12" />
+              <circle cx="101" cy="96" r="4" stroke="#F5EEE8" stroke-width="2.5" fill="none" />
+            </g>
+
+            <!-- EXPRESSION 3: CODING / TECH FOCUS (Departments — > _ visor eyes) -->
+            <g class="espe-expr" id="expr-coding">
+              <path d="M76 74 L86 80 L76 86" stroke="#D06878" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M124 74 L114 80 L124 86" stroke="#D06878" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+              <line x1="93" y1="95" x2="107" y2="95" stroke="#F5EEE8" stroke-width="2.8" stroke-linecap="round" />
+            </g>
+
+            <!-- EXPRESSION 4: HYPED / STARRY (Events — star eyes + open cheer smile!) -->
+            <g class="espe-expr" id="expr-hyped">
+              <path d="M83 70 L85.8 77.2 L93 80 L85.8 82.8 L83 90 L80.2 82.8 L73 80 L80.2 77.2 Z" fill="#F5EEE8" />
+              <path d="M117 70 L119.8 77.2 L127 80 L119.8 82.8 L117 90 L114.2 82.8 L107 80 L114.2 77.2 Z" fill="#D06878" />
+              <path d="M89 92 Q100 105 111 92 Z" fill="#D06878" stroke="#F5EEE8" stroke-width="2" stroke-linejoin="round" />
+            </g>
+
+            <!-- EXPRESSION 5: WINK (Projects / Click surprise) -->
+            <g class="espe-expr" id="expr-wink">
+              <ellipse cx="83" cy="80" rx="6.5" ry="8.5" fill="#F5EEE8" />
+              <circle cx="85" cy="78" r="2.8" fill="#2A0B12" />
+              <path d="M110 81 Q117 74 124 81" stroke="#F5EEE8" stroke-width="3.2" stroke-linecap="round" fill="none" />
+              <ellipse cx="72" cy="92" rx="5" ry="2.4" fill="#D06878" fill-opacity="0.6" />
+              <ellipse cx="128" cy="92" rx="5" ry="2.4" fill="#D06878" fill-opacity="0.6" />
+              <path d="M91 94 Q101 101 112 91" stroke="#F5EEE8" stroke-width="3" stroke-linecap="round" fill="none" />
+            </g>
+
+            <!-- EXPRESSION 6: PURE JOY (Footer / Celebration — ^ ^ eyes + big grin) -->
+            <g class="espe-expr" id="expr-joy">
+              <path d="M75 82 Q83 72 91 82" stroke="#F5EEE8" stroke-width="3.4" stroke-linecap="round" fill="none" />
+              <path d="M109 82 Q117 72 125 82" stroke="#F5EEE8" stroke-width="3.4" stroke-linecap="round" fill="none" />
+              <ellipse cx="72" cy="91" rx="6" ry="2.8" fill="#D06878" fill-opacity="0.65" />
+              <ellipse cx="128" cy="91" rx="6" ry="2.8" fill="#D06878" fill-opacity="0.65" />
+              <path d="M88 92 Q100 104 112 92" stroke="#F5EEE8" stroke-width="3.2" stroke-linecap="round" fill="none" />
+            </g>
+          </g>
+        </g>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="drawer-backdrop" data-close-drawer></div>
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <span class="brand-text">ESPERANZA <span>CLUB</span></span>
+        <button type="button" class="icon-btn" data-close-drawer aria-label="Close menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <nav class="drawer-links" aria-label="Mobile navigation">
+        <a href="#hero" data-close-drawer>Home</a>
+        <a href="#about" data-close-drawer>About</a>
+        <a href="#departments" data-close-drawer>Departments</a>
+        <a href="#events" data-close-drawer>Events</a>
+        <a href="#projects" data-close-drawer>Projects</a>
+        <a href="#partners" data-close-drawer>Partners</a>
+        <a href="#faq" data-close-drawer>FAQ</a>
+        <a href="#contact" data-close-drawer>Contact</a>
+      </nav>
+      <div class="drawer-footer">
+        <button type="button" class="btn btn-secondary btn-full" data-open-suggest data-close-drawer>
+          Suggest design change
+        </button>
+        <button type="button" class="btn btn-primary btn-full" data-open-join data-close-drawer>
+          Join Esperanza Club
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- SECTION 1: FULL-VIEWPORT HERO (Logo layered on top of giant Esperanza Club name) -->
+    <section class="screen-section hero" id="hero" data-section-name="Hero">
+      <div class="container hero-stage">
+        <p class="hero-eyebrow gsap-hero">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          Student Tech &amp; Innovation Community · Est. 2024
+        </p>
+
+        <!-- Layered Centerpiece: Club Name Behind, Emblem Logo On Top -->
+        <div class="hero-monument" aria-label="Esperanza Club">
+          <h1 class="hero-wordmark-bg" id="heroWordmark" aria-label="Esperanza Club">
+            <span class="wordmark-line">ESPERANZA</span>
+            <span class="wordmark-line wordmark-sub">CLUB</span>
+          </h1>
+          <div class="hero-logo-fg" id="heroLogoFg">
+            <img src="./logo-mark.png" alt="Esperanza Club emblem" class="hero-emblem-img" width="520" height="260" />
+          </div>
+        </div>
+
+        <div class="hero-bottom-bar gsap-hero">
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary btn-lg" data-open-join>
+              Become a member
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6"></path>
+              </svg>
+            </button>
+            <a href="#about" class="btn btn-secondary btn-lg">Discover the club</a>
+          </div>
+
+          <a href="#about" class="scroll-cue" aria-label="Scroll to About section">
+            <span>Scroll to explore</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12l7 7 7-7"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: DEDICATED FULL-HEIGHT ABOUT SECTION -->
+    <section class="screen-section section-alt" id="about" data-section-name="About">
+      <div class="container section-inner">
+        <div class="section-header gsap-reveal">
+          <p class="section-kicker">01 · About</p>
+          <h2 class="section-title">Discover Esperanza Club</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-story gsap-reveal">
+            <p class="about-lead">
+              Built by students who wanted more than lecture slides—Esperanza Club turns curiosity into shipped software, design systems, and campus-wide tech events.
+            </p>
+            <p class="about-body">
+              Whether you are writing your first line of code, crafting interfaces, or organizing national hackathons, Esperanza gives you peer mentorship, active project teams, and real industry connections.
+            </p>
+            <div class="about-meta">
+              <span class="meta-pill">Open to all majors</span>
+              <span class="meta-pill">Weekly hands-on sessions</span>
+              <span class="meta-pill">Peer mentorship</span>
+            </div>
+          </div>
+
+          <div class="pillars-list">
+            <article class="pillar-card gsap-stagger">
+              <div class="pillar-index">01</div>
+              <div>
+                <h3>Learn by building</h3>
+                <p>Every workshop ends with a working repository, prototype, or case study rather than passive slides.</p>
+              </div>
+            </article>
+            <article class="pillar-card gsap-stagger">
+              <div class="pillar-index">02</div>
+              <div>
+                <h3>Bridge to industry</h3>
+                <p>Direct talks, technical reviews, and internships alongside alumni engineers, designers, and founders.</p>
+              </div>
+            </article>
+            <article class="pillar-card gsap-stagger">
+              <div class="pillar-index">03</div>
+              <div>
+                <h3>Shared community</h3>
+                <p>Beginners ask questions without hesitation and experienced members sharpen their craft by mentoring.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Club Impact Counters -->
+        <div class="stats-bar gsap-reveal" aria-label="Club impact numbers">
+          <div class="stat-item">
+            <span class="stat-value" data-count="180" data-suffix="+">0+</span>
+            <span class="stat-label">Active members</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value" data-count="24" data-suffix="+">0+</span>
+            <span class="stat-label">Events hosted</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value" data-count="45" data-suffix="+">0+</span>
+            <span class="stat-label">Technical workshops</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value" data-count="12" data-suffix="+">0+</span>
+            <span class="stat-label">Campus &amp; industry partners</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: FULL-HEIGHT DEPARTMENTS -->
+    <section class="screen-section" id="departments" data-section-name="Departments">
+      <div class="container section-inner">
+        <div class="section-header section-header-row gsap-reveal">
+          <div>
+            <p class="section-kicker">02 · Structure</p>
+            <h2 class="section-title">Our departments</h2>
+          </div>
+          <p class="section-subtitle">
+            Six specialized teams running technical tracks, design craft, campus events, media, and partnerships.
+          </p>
+        </div>
+
+        <div class="departments-grid">
+          <article class="dept-card gsap-stagger">
+            <div class="dept-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+            <h3>Development &amp; Engineering</h3>
+            <p>Web, mobile, and backend architecture. Builds club platforms, event systems, and coding bootcamps.</p>
+          </article>
+
+          <article class="dept-card gsap-stagger">
+            <div class="dept-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                <path d="M2 2l7.586 7.586"></path>
+                <circle cx="11" cy="11" r="2"></circle>
+              </svg>
+            </div>
+            <h3>UI/UX &amp; Visual Design</h3>
+            <p>Brand identity, interface prototyping, event posters, and design systems defining Esperanza&rsquo;s craft.</p>
+          </article>
+
+          <article class="dept-card gsap-stagger">
+            <div class="dept-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                <rect x="9" y="9" width="6" height="6"></rect>
+                <path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"></path>
+              </svg>
+            </div>
+            <h3>AI &amp; Data Science</h3>
+            <p>Applied machine learning study groups, data hackathons, and research sessions around modern AI.</p>
+          </article>
+
+          <article class="dept-card gsap-stagger">
+            <div class="dept-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                <path d="M16 2v4M8 2v4M3 10h18"></path>
+              </svg>
+            </div>
+            <h3>Events &amp; Logistics</h3>
+            <p>Plans and runs hackathons, training camps, and conferences—from venue ops to participant experience.</p>
+          </article>
+
+          <article class="dept-card gsap-stagger">
+            <div class="dept-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M23 7l-7 5 7 5V7z"></path>
+                <rect x="1" y="5" width="15" height="14" rx="2"></rect>
+              </svg>
+            </div>
+            <h3>Media &amp; Communication</h3>
+            <p>Photography, video recaps, social storytelling, and articles capturing every milestone across campus.</p>
+          </article>
+
+          <article class="dept-card gsap-stagger">
+            <div class="dept-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+            <h3>External Relations</h3>
+            <p>Sponsorships, guest speakers, and partnerships connecting Esperanza with companies and peer clubs.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: FULL-HEIGHT EVENTS -->
+    <section class="screen-section section-alt" id="events" data-section-name="Events">
+      <div class="container section-inner">
+        <div class="section-header section-header-row gsap-reveal">
+          <div>
+            <p class="section-kicker">03 · Events</p>
+            <h2 class="section-title">Explore our events</h2>
+          </div>
+
+          <div class="filter-tabs" role="tablist" aria-label="Filter events by category">
+            <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-filter="all">All</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="hackathon">Hackathons</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="workshop">Workshops</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="talk">Talks</button>
+          </div>
+        </div>
+
+        <div class="events-grid" id="eventsGrid">
+          <article class="event-card gsap-stagger" data-category="hackathon">
+            <div class="event-top">
+              <span class="event-number">01</span>
+              <span class="event-badge badge-accent">Upcoming · Spring</span>
+            </div>
+            <h3>Esperanza Hack</h3>
+            <p>Our 48-hour flagship hackathon where multidisciplinary teams ship working prototypes around real civic and engineering challenges.</p>
+            <div class="event-footer">
+              <span>Hackathon · 120+ participants</span>
+              <button type="button" class="text-link" data-open-join>Register interest</button>
+            </div>
+          </article>
+
+          <article class="event-card gsap-stagger" data-category="workshop">
+            <div class="event-top">
+              <span class="event-number">02</span>
+              <span class="event-badge">Annual · Autumn</span>
+            </div>
+            <h3>Training Camp</h3>
+            <p>A multi-day intensive bootcamp introducing new students to Git, web engineering, UI design, and collaborative delivery.</p>
+            <div class="event-footer">
+              <span>Workshop series · Beginner friendly</span>
+              <a href="#contact" class="text-link">Ask about tracks</a>
+            </div>
+          </article>
+
+          <article class="event-card gsap-stagger" data-category="hackathon">
+            <div class="event-top">
+              <span class="event-number">03</span>
+              <span class="event-badge">Annual · Winter</span>
+            </div>
+            <h3>Design Sprint League</h3>
+            <p>A fast-paced product design competition centered on user research, wireframing, and interactive prototypes.</p>
+            <div class="event-footer">
+              <span>Design challenge · Teams of 3</span>
+              <a href="#contact" class="text-link">View details</a>
+            </div>
+          </article>
+
+          <article class="event-card gsap-stagger" data-category="talk">
+            <div class="event-top">
+              <span class="event-number">04</span>
+              <span class="event-badge">Monthly</span>
+            </div>
+            <h3>Esperanza Talks</h3>
+            <p>Candid Q&amp;A sessions with alumni engineers and startup founders covering internships, architecture, and career paths.</p>
+            <div class="event-footer">
+              <span>Conference · Open to all</span>
+              <a href="#contact" class="text-link">Suggest a speaker</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: FULL-HEIGHT PROJECTS -->
+    <section class="screen-section" id="projects" data-section-name="Projects">
+      <div class="container section-inner">
+        <div class="section-header section-header-row gsap-reveal">
+          <div>
+            <p class="section-kicker">04 · Projects</p>
+            <h2 class="section-title">Built by our members</h2>
+          </div>
+          <p class="section-subtitle">
+            Student-built tools, editorial publications, and open-source platforms maintained inside Esperanza Club.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card gsap-stagger">
+            <div class="project-meta">
+              <span class="tag">Web Platform</span>
+              <span class="tag">Open Source</span>
+            </div>
+            <h3>Esperanza Vault</h3>
+            <p>Curated digital library of study notes, past exams, starter templates, and technical roadmaps organized by module.</p>
+            <a href="#contact" class="project-link">
+              Preview project
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7M7 7h10v10"></path>
+              </svg>
+            </a>
+          </article>
+
+          <article class="project-card gsap-stagger">
+            <div class="project-meta">
+              <span class="tag">Community</span>
+              <span class="tag">Editorial</span>
+            </div>
+            <h3>Esperanza Writers</h3>
+            <p>Student publication featuring technical deep dives, hackathon retrospectives, and honest guides to university life.</p>
+            <a href="#contact" class="project-link">
+              Read articles
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7M7 7h10v10"></path>
+              </svg>
+            </a>
+          </article>
+
+          <article class="project-card gsap-stagger">
+            <div class="project-meta">
+              <span class="tag">Automation</span>
+              <span class="tag">Internal Tool</span>
+            </div>
+            <h3>Event Check-in System</h3>
+            <p>QR-based attendance, certificate generation, and team matching platform engineered for Esperanza hackathons.</p>
+            <a href="#contact" class="project-link">
+              View repository
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7M7 7h10v10"></path>
+              </svg>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: FULL-HEIGHT PARTNERS -->
+    <section class="screen-section section-alt" id="partners" data-section-name="Partners">
+      <div class="container section-inner">
+        <div class="section-header section-header-row gsap-reveal">
+          <div>
+            <p class="section-kicker">05 · Partners</p>
+            <h2 class="section-title">Trusted by</h2>
+          </div>
+          <a href="#contact" class="btn btn-secondary">Become a partner</a>
+        </div>
+
+        <p class="partners-lead gsap-reveal">
+          Companies, institutions, and student communities supporting Esperanza workshops, hackathons, and career initiatives.
+        </p>
+
+        <div class="partners-grid" aria-label="Club partners">
+          <div class="partner-slot gsap-stagger">Partner Logo 01</div>
+          <div class="partner-slot gsap-stagger">Partner Logo 02</div>
+          <div class="partner-slot gsap-stagger">Partner Logo 03</div>
+          <div class="partner-slot gsap-stagger">Partner Logo 04</div>
+          <div class="partner-slot gsap-stagger">Partner Logo 05</div>
+          <div class="partner-slot gsap-stagger">Partner Logo 06</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: FULL-HEIGHT FAQ -->
+    <section class="screen-section" id="faq" data-section-name="FAQ">
+      <div class="container section-inner faq-layout">
+        <div class="section-header gsap-reveal">
+          <p class="section-kicker">06 · FAQ</p>
+          <h2 class="section-title">Common questions</h2>
+          <p class="section-subtitle">
+            Key details students and partners ask before applying or collaborating with Esperanza Club.
+          </p>
+        </div>
+
+        <div class="faq-list gsap-reveal" id="faqList">
+          <div class="faq-item is-open">
+            <button type="button" class="faq-trigger" aria-expanded="true">
+              <span>Who can join Esperanza Club?</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+                <path d="M12 5v14M5 12h14"></path>
+              </svg>
+            </button>
+            <div class="faq-panel">
+              <p>Any motivated university student can apply, regardless of year or major. We value curiosity, consistency, and willingness to build together.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Do I need prior coding or design experience?</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+                <path d="M12 5v14M5 12h14"></path>
+              </svg>
+            </button>
+            <div class="faq-panel">
+              <p>No. Beginners are welcome in every department. Our annual Training Camp and weekly peer sessions help new members ramp up fast.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>How does the recruitment process work?</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+                <path d="M12 5v14M5 12h14"></path>
+              </svg>
+            </button>
+            <div class="faq-panel">
+              <p>Recruitment opens at the start of each academic year. Submit the application form, pick up to two departments, and meet the team for a short chat.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Are Esperanza events open to non-members?</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+                <path d="M12 5v14M5 12h14"></path>
+              </svg>
+            </button>
+            <div class="faq-panel">
+              <p>Yes. Most conferences, hackathons, and public workshops are open to students from all universities. Follow our socials for registration dates.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: FULL-HEIGHT CONTACT -->
+    <section class="screen-section section-alt" id="contact" data-section-name="Contact">
+      <div class="container section-inner contact-grid">
+        <div class="contact-info gsap-reveal">
+          <p class="section-kicker">07 · Contact</p>
+          <h2 class="section-title">Get in touch</h2>
+          <p class="section-subtitle">
+            Questions about membership, guest talks, or sponsoring our next hackathon? Reach out directly.
+          </p>
+
+          <dl class="contact-details">
+            <div>
+              <dt>Email</dt>
+              <dd><a href="mailto:contact@esperanzaclub.org">contact@esperanzaclub.org</a></dd>
+            </div>
+            <div>
+              <dt>Phone</dt>
+              <dd><a href="tel:+213000000000">+213 00 00 00 000</a></dd>
+            </div>
+            <div>
+              <dt>Location</dt>
+              <dd>Your University Campus, Building / Room · City, Algeria</dd>
+            </div>
+          </dl>
+        </div>
+
+        <form class="contact-form gsap-reveal" id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="contactName">Full name</label>
+              <input type="text" id="contactName" name="name" placeholder="Amina Benali" required />
+            </div>
+            <div class="field">
+              <label for="contactEmail">Email address</label>
+              <input type="email" id="contactEmail" name="email" placeholder="amina@university.dz" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="contactTopic">Topic</label>
+            <select id="contactTopic" name="topic">
+              <option value="membership">Membership &amp; Recruitment</option>
+              <option value="sponsorship">Partnership / Sponsorship</option>
+              <option value="events">Events &amp; Workshops</option>
+              <option value="other">General inquiry</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="contactMessage">Message</label>
+            <textarea id="contactMessage" name="message" rows="4" placeholder="Tell us how we can help..." required></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-lg">Send message</button>
+            <span class="form-status" id="contactStatus" role="status" aria-live="polite"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- SECTION 9: FULL-HEIGHT EDITORIAL FOOTER -->
+  <footer class="screen-section site-footer" id="footer" data-section-name="Footer">
+    <div class="container footer-inner">
+      <div class="footer-top gsap-reveal">
+        <p class="footer-motto">
+          &ldquo;Esperanza is more than a club.<br />It&rsquo;s where you build what&rsquo;s next.&rdquo;
+        </p>
+        <a href="#hero" class="back-to-top" aria-label="Back to top">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19V5M5 12l7-7 7 7"></path>
+          </svg>
+        </a>
+      </div>
+
+      <div class="footer-columns gsap-reveal">
+        <div class="footer-col">
+          <h4>Location</h4>
+          <p>Your University Campus,<br />Student Activities Center,<br />City, Algeria</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Get in touch</h4>
+          <ul class="footer-list">
+            <li><a href="tel:+213000000000">+213 00 00 00 000</a></li>
+            <li><a href="mailto:contact@esperanzaclub.org">contact@esperanzaclub.org</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul class="footer-list footer-list-2col">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#departments">Departments</a></li>
+            <li><a href="#events">Events</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Socials</h4>
+          <ul class="footer-list footer-list-2col">
+            <li><a href="#" aria-label="Esperanza Club on Instagram">Instagram</a></li>
+            <li><a href="#" aria-label="Esperanza Club on LinkedIn">LinkedIn</a></li>
+            <li><a href="#" aria-label="Esperanza Club on GitHub">GitHub</a></li>
+            <li><a href="#" aria-label="Esperanza Club on Discord">Discord</a></li>
+            <li><a href="#" aria-label="Esperanza Club on Facebook">Facebook</a></li>
+            <li><a href="#" aria-label="Esperanza Club on YouTube">YouTube</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-wordmark" aria-hidden="true">Esperanza Club</div>
+        <div class="footer-bar">
+          <span>Copyright &copy; <span id="year">2026</span> Esperanza Club. All rights reserved.</span>
+          <span class="footer-credit">
+            Built by
+            <img src="./logo-mark.png" alt="Esperanza Club mark" class="footer-mark" width="36" height="18" />
+          </span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Join Club Modal -->
+  <div class="modal" id="joinModal" role="dialog" aria-modal="true" aria-labelledby="joinModalTitle" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <p class="section-kicker">Membership</p>
+          <h3 id="joinModalTitle">Join Esperanza Club</h3>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <form class="modal-form" id="joinForm" novalidate>
+        <div class="field">
+          <label for="joinName">Full name</label>
+          <input type="text" id="joinName" name="name" placeholder="Your full name" required />
+        </div>
+        <div class="field">
+          <label for="joinEmail">University email</label>
+          <input type="email" id="joinEmail" name="email" placeholder="you@university.dz" required />
+        </div>
+        <div class="field">
+          <label for="joinDepartment">Preferred department</label>
+          <select id="joinDepartment" name="department">
+            <option value="dev">Development &amp; Engineering</option>
+            <option value="design">UI/UX &amp; Visual Design</option>
+            <option value="ai">AI &amp; Data Science</option>
+            <option value="events">Events &amp; Logistics</option>
+            <option value="media">Media &amp; Communication</option>
+            <option value="relex">External Relations</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="joinNote">Why do you want to join?</label>
+          <textarea id="joinNote" name="note" rows="3" placeholder="Share what you want to learn or build..." required></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary btn-full">Submit application</button>
+          <span class="form-status" id="joinStatus" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Snackbar for instant feedback & Undo -->
+  <div class="snackbar" id="snackbar" role="status" aria-live="polite" aria-hidden="true">
+    <span id="snackbarText"></span>
+    <button type="button" class="text-link snackbar-action" id="snackbarAction" hidden>Undo</button>
+  </div>
+
+  <!-- Local Bundled GSAP Core + ScrollTrigger + ScrollToPlugin (0ms load, works offline) -->
+  <script src="./vendor/gsap.min.js"></script>
+  <script src="./vendor/ScrollTrigger.min.js"></script>
+  <script src="./vendor/ScrollToPlugin.min.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Esperanza Control — Design Feedback Queue</title>
+  <link rel="icon" type="image/png" href="./logo-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./espe-vault-9x4k7m.css" />
+</head>
+<body>
+  <header class="admin-header">
+    <div class="container header-inner">
+      <div class="header-brand">
+        <img src="./logo-mark.png" alt="Esperanza Club emblem" width="44" height="22" />
+        <div>
+          <h1>Esperanza Feedback Queue</h1>
+          <p>Review, approve, inspect markups, listen to voice notes, and manage recommendations.</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="sync-pill" id="syncPill">
+          <span class="sync-dot" aria-hidden="true"></span>
+          <span id="syncText">Connecting...</span>
+        </div>
+        <button type="button" class="btn btn-secondary" id="copyApprovedBtn">Copy approved</button>
+        <button type="button" class="btn btn-secondary" id="refreshBtn">Refresh</button>
+        <a href="./index.html" class="btn btn-primary">Open site</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container admin-main">
+    <!-- KPI Summary Row -->
+    <section class="kpi-grid" aria-label="Feedback summary">
+      <div class="kpi-card">
+        <span class="kpi-label">Total feedback</span>
+        <strong class="kpi-value" id="kpiTotal">0</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Pending review</span>
+        <strong class="kpi-value is-amber" id="kpiPending">0</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Approved</span>
+        <strong class="kpi-value is-green" id="kpiApproved">0</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Implemented</span>
+        <strong class="kpi-value is-cream" id="kpiDone">0</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">With voice notes</span>
+        <strong class="kpi-value is-accent" id="kpiVoice">0</strong>
+      </div>
+    </section>
+
+    <!-- Toolbar: Status Filters, Section Filter & Search -->
+    <section class="toolbar" aria-label="Filter suggestions">
+      <div class="status-tabs" role="tablist" aria-label="Filter by status">
+        <button type="button" class="status-tab is-active" role="tab" aria-selected="true" data-status="all">All</button>
+        <button type="button" class="status-tab" role="tab" aria-selected="false" data-status="pending">Pending</button>
+        <button type="button" class="status-tab" role="tab" aria-selected="false" data-status="approved">Approved</button>
+        <button type="button" class="status-tab" role="tab" aria-selected="false" data-status="done">Implemented</button>
+        <button type="button" class="status-tab" role="tab" aria-selected="false" data-status="rejected">Rejected</button>
+      </div>
+
+      <div class="toolbar-filters">
+        <select id="sectionFilter" aria-label="Filter by section">
+          <option value="all">All sections</option>
+          <option value="Hero">Hero</option>
+          <option value="Navbar">Navbar</option>
+          <option value="Espe Mascot">Espe Mascot</option>
+          <option value="About">About</option>
+          <option value="Departments">Departments</option>
+          <option value="Events">Events</option>
+          <option value="Projects">Projects</option>
+          <option value="Partners">Partners</option>
+          <option value="FAQ">FAQ</option>
+          <option value="Contact">Contact</option>
+          <option value="Footer">Footer</option>
+        </select>
+
+        <input type="search" id="searchInput" placeholder="Search notes or authors..." aria-label="Search suggestions" />
+      </div>
+    </section>
+
+    <!-- Suggestions List -->
+    <section class="queue-list" id="queueList" aria-live="polite">
+      <div class="empty-state">Loading recommendations from Supabase...</div>
+    </section>
+  </main>
+
+  <!-- Live Visual Marks Inspector Modal -->
+  <div class="inspector-modal" id="inspectorModal" role="dialog" aria-modal="true" aria-labelledby="inspectorTitle" aria-hidden="true">
+    <div class="modal-scrim" data-close-inspector></div>
+    <div class="inspector-dialog">
+      <div class="inspector-head">
+        <div>
+          <h2 id="inspectorTitle">Visual markup preview</h2>
+          <p id="inspectorMeta"></p>
+        </div>
+        <button type="button" class="btn btn-secondary" data-close-inspector>Close</button>
+      </div>
+      <div class="inspector-stage">
+        <div class="inspector-shell" id="inspectorShell" data-device="desktop">
+          <iframe id="inspectorFrame" class="inspector-frame" title="Annotated section preview"></iframe>
+          <canvas id="inspectorCanvas" class="inspector-canvas"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Snackbar -->
+  <div class="snackbar" id="snackbar" role="status" aria-live="polite" aria-hidden="true">
+    <span id="snackbarText"></span>
+  </div>
+
+  <script src="./espe-vault-9x4k7m.js"></script>
+</body>
+</html>
