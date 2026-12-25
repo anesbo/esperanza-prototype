@@ -90,17 +90,33 @@
     toast("Draw circles, arrows, or pins directly on the preview.");
   });
 
-  const jumpToSection = (sectionId) => {
+  let frameReady = false;
+  let pendingJumpId = null;
+
+  siteFrame?.addEventListener("load", () => {
+    frameReady = true;
+    if (pendingJumpId) {
+      siteFrame.contentWindow?.postMessage({ type: "esperanza-jump", sectionId: pendingJumpId, instant: true }, "*");
+      pendingJumpId = null;
+    }
+  });
+
+  const jumpToSection = (sectionId, instant = false) => {
     const id = SECTION_MAP[sectionId] ? sectionId : "hero";
     currentJumpId = id;
-    if (siteFrame) {
-      siteFrame.src = `./index.html?review=1#${id}`;
-    }
+
     jumpChips.forEach((chip) => {
       chip.classList.toggle("is-active", chip.getAttribute("data-jump") === id);
     });
     if (fSection && SECTION_MAP[id]) {
       fSection.value = SECTION_MAP[id];
+    }
+
+    if (siteFrame && frameReady && siteFrame.contentWindow) {
+      siteFrame.contentWindow.postMessage({ type: "esperanza-jump", sectionId: id, instant }, "*");
+    } else if (siteFrame) {
+      pendingJumpId = id;
+      siteFrame.src = `./index.html?review=1#${id}`;
     }
   };
 
@@ -108,10 +124,21 @@
     chip.addEventListener("click", () => jumpToSection(chip.getAttribute("data-jump")));
   });
 
+  // Also jump the live preview whenever the reviewer picks a section in the Section dropdown
+  fSection?.addEventListener("change", () => {
+    const val = fSection.value;
+    if (val === "Navbar") {
+      jumpToSection("hero");
+      return;
+    }
+    const matchedId = Object.keys(SECTION_MAP).find((k) => SECTION_MAP[k] === val);
+    if (matchedId) jumpToSection(matchedId);
+  });
+
   const params = new URLSearchParams(window.location.search);
   const initialSec = (params.get("section") || "hero").toLowerCase();
   if (SECTION_MAP[initialSec]) {
-    jumpToSection(initialSec);
+    jumpToSection(initialSec, true);
   }
 
   document.querySelectorAll(".device-btn").forEach((btn) => {

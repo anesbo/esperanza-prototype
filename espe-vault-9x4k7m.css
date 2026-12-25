@@ -470,15 +470,12 @@ a {
   border-color: var(--red);
 }
 
-/* Live Visual Marks Inspector Modal */
+/* Full-Screen Device-Aware Visual Marks Inspector */
 .inspector-modal {
   position: fixed;
   inset: 0;
   z-index: 70;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
   pointer-events: none;
   opacity: 0;
   transition: opacity 160ms var(--ease);
@@ -489,32 +486,32 @@ a {
   opacity: 1;
 }
 
-.modal-scrim {
-  position: absolute;
-  inset: 0;
-  background-color: rgba(4, 1, 2, 0.8);
-}
-
 .inspector-dialog {
   position: relative;
-  width: min(1160px, 96vw);
-  height: min(820px, 90vh);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border-strong);
-  background-color: var(--bg-alt);
+  width: 100vw;
+  height: 100dvh;
+  background-color: #060103;
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.78);
 }
 
 .inspector-head {
-  padding: 14px 20px;
+  flex-shrink: 0;
+  padding: 12px 22px;
+  background-color: var(--bg-alt);
   border-bottom: 1px solid var(--border);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+  flex-wrap: wrap;
+}
+
+.inspector-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .inspector-head h2 {
@@ -524,37 +521,89 @@ a {
 }
 
 .inspector-head p {
-  margin: 2px 0 0;
+  margin: 3px 0 0;
   font-size: 0.8rem;
   color: var(--text-secondary);
+}
+
+.inspector-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.device-switcher {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  gap: 3px;
+}
+
+.dev-pill {
+  min-height: 32px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 140ms var(--ease), color 140ms var(--ease);
+}
+
+.dev-pill:hover {
+  color: var(--text-primary);
+}
+
+.dev-pill.is-active {
+  background-color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .inspector-stage {
   flex: 1;
   min-height: 0;
-  padding: 16px;
+  padding: 0;
   background-color: #060103;
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: auto;
+}
+
+.inspector-stage.is-framed {
+  padding: 20px;
 }
 
 .inspector-shell {
   position: relative;
   width: 100%;
   height: 100%;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-strong);
+  border-radius: 0;
+  border: none;
   overflow: hidden;
   background-color: var(--bg);
+  transition: width 240ms var(--ease), height 240ms var(--ease), border-radius 240ms var(--ease);
 }
 
 .inspector-shell[data-device="tablet"] {
   width: min(820px, 100%);
+  height: min(680px, 100%);
+  border-radius: 18px;
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.78);
 }
 
 .inspector-shell[data-device="mobile"] {
-  width: min(390px, 100%);
+  width: min(375px, 100%);
+  height: min(560px, 100%);
+  border-radius: 24px;
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.78);
 }
 
 .inspector-frame {

@@ -32,6 +32,8 @@
   const inspectorModal = document.getElementById("inspectorModal");
   const inspectorTitle = document.getElementById("inspectorTitle");
   const inspectorMeta = document.getElementById("inspectorMeta");
+  const inspectorDeviceBadge = document.getElementById("inspectorDeviceBadge");
+  const inspectorStage = document.getElementById("inspectorStage");
   const inspectorShell = document.getElementById("inspectorShell");
   const inspectorFrame = document.getElementById("inspectorFrame");
   const inspectorCanvas = document.getElementById("inspectorCanvas");
@@ -40,6 +42,7 @@
   let allRows = [];
   let activeStatusFilter = "all";
   let currentInspectorMarks = [];
+  let currentInspectorSection = "hero";
   let snackTimer = null;
 
   const toast = (msg) => {
@@ -152,22 +155,60 @@
     });
   };
 
+  const setInspectorDevice = (dev) => {
+    const valid = ["desktop", "tablet", "mobile"].includes(dev) ? dev : "desktop";
+    inspectorShell?.setAttribute("data-device", valid);
+    inspectorStage?.classList.toggle("is-framed", valid !== "desktop");
+    document.querySelectorAll("[data-inspector-device]").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.getAttribute("data-inspector-device") === valid);
+    });
+    setTimeout(drawMarksOnInspector, 260);
+  };
+
+  inspectorFrame?.addEventListener("load", () => {
+    if (!inspectorModal?.classList.contains("is-open")) return;
+    inspectorFrame.contentWindow?.postMessage(
+      { type: "esperanza-jump", sectionId: currentInspectorSection, instant: true },
+      "*"
+    );
+    setTimeout(drawMarksOnInspector, 180);
+  });
+
+  document.querySelectorAll("[data-inspector-device]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      setInspectorDevice(btn.getAttribute("data-inspector-device"));
+      inspectorFrame?.contentWindow?.postMessage(
+        { type: "esperanza-jump", sectionId: currentInspectorSection, instant: true },
+        "*"
+      );
+    });
+  });
+
   const openInspector = (item) => {
+    const dev = ["desktop", "tablet", "mobile"].includes(item.device) ? item.device : "desktop";
+    const devLabel = dev === "desktop" ? "Full screen (Desktop)" : dev === "tablet" ? "Tablet" : "Mobile";
     currentInspectorMarks = Array.isArray(item.marks) ? item.marks : [];
+    currentInspectorSection = item.jump_id || "hero";
+
     if (inspectorTitle) inspectorTitle.textContent = `${item.section} — ${currentInspectorMarks.length} visual mark(s)`;
-    if (inspectorMeta) inspectorMeta.textContent = `${item.recommendation} (${item.author || "Anonymous"} · ${item.device || "desktop"})`;
-    inspectorShell?.setAttribute("data-device", item.device || "desktop");
+    if (inspectorDeviceBadge) inspectorDeviceBadge.textContent = `Suggested on ${devLabel}`;
+    if (inspectorMeta) inspectorMeta.textContent = `${item.recommendation} · By ${item.author || "Anonymous"}`;
+
+    setInspectorDevice(dev);
+
     if (inspectorFrame) {
-      inspectorFrame.src = `./index.html?review=1#${encodeURIComponent(item.jump_id || "hero")}`;
+      inspectorFrame.src = `./index.html?review=1#${encodeURIComponent(currentInspectorSection)}`;
     }
     inspectorModal?.classList.add("is-open");
     inspectorModal?.setAttribute("aria-hidden", "false");
-    setTimeout(drawMarksOnInspector, 220);
+    document.body.style.overflow = "hidden";
+    setTimeout(drawMarksOnInspector, 280);
   };
 
   const closeInspector = () => {
     inspectorModal?.classList.remove("is-open");
     inspectorModal?.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
     if (inspectorFrame) inspectorFrame.src = "about:blank";
   };
 

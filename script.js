@@ -803,6 +803,36 @@
     document.querySelectorAll("[data-open-suggest]").forEach((el) => {
       el.style.display = "none";
     });
+
+    const jumpInPreview = (sectionId, instant = false) => {
+      const target = document.getElementById(sectionId);
+      if (!target) return;
+      if (hasGSAP && window.ScrollToPlugin && !instant) {
+        gsap.to(window, {
+          duration: 0.55,
+          scrollTo: { y: target, offsetY: 0 },
+          ease: "power3.inOut",
+          onComplete: () => window.ScrollTrigger?.refresh()
+        });
+      } else {
+        target.scrollIntoView({ behavior: instant ? "auto" : "smooth", block: "start" });
+        setTimeout(() => window.ScrollTrigger?.refresh(), 120);
+      }
+    };
+
+    // Support direct parent-frame section jumping from Suggest Studio & Admin Inspector
+    window.addEventListener("message", (event) => {
+      const msg = event.data;
+      if (msg && msg.type === "esperanza-jump" && typeof msg.sectionId === "string") {
+        jumpInPreview(msg.sectionId, Boolean(msg.instant));
+      }
+    });
+
+    // Honor initial #hash jump cleanly once layout settles
+    if (window.location.hash) {
+      const initialId = window.location.hash.replace(/^#/, "");
+      setTimeout(() => jumpInPreview(initialId, true), 120);
+    }
   }
 
   const setOverlay = (el, open, focusId) => {
